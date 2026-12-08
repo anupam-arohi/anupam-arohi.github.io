@@ -93,3 +93,98 @@ h2{
   .facts dd:last-child{margin-bottom:0}
 }
 
+
+/* ---------- nortal page: stat card and AI Engine diagram ---------- */
+.stat,.engine{
+  margin:26px 0;padding:22px 24px;
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+}
+.stat .label{margin:0;color:var(--muted);font-size:15px}
+.stat .value{margin:4px 0 12px;font-size:36px;font-weight:650;line-height:1.2;color:#f0f6fb}
+.stat .bar{height:10px;border-radius:100px;background:var(--bg-soft);overflow:hidden}
+.stat .bar span{display:block;height:100%;border-radius:inherit;background:var(--green)}
+.stat .note,.engine .note{margin:12px 0 0;color:var(--muted);font-size:14px}
+
+.engine .box{
+  margin:0;padding:16px 18px;text-align:center;
+  border:1px solid #3a5170;border-radius:10px;
+}
+.engine .box.filled{background:var(--bg-soft)}
+.engine .box strong{display:block;font-size:17px;color:#f0f6fb}
+.engine .box span{display:block;color:var(--muted);font-size:15px}
+.engine{--line:#5b7593}
+.engine .stem{width:1px;height:20px;margin:0 auto;background:var(--line)}
+.engine .arrow{text-align:center;color:var(--line);line-height:1;margin:10px 0}
+.engine .agents{
+  position:relative;display:grid;grid-template-columns:repeat(5,1fr);
+  margin:0;padding:20px 0 0;list-style:none;
+}
+/* the horizontal rail joining the five agent areas */
+.engine .agents::before{
+  content:"";position:absolute;top:0;left:10%;right:10%;
+  border-top:1px solid var(--line);
+}
+.engine .agents li{position:relative;text-align:center;font-size:14px;padding-top:12px}
+.engine .agents li::before{
+  content:"";position:absolute;top:-20px;left:50%;height:20px;
+  border-left:1px solid var(--line);
+}
+.engine .agents svg{display:block;width:22px;height:22px;margin:0 auto 6px;color:var(--teal)}
+@media(max-width:560px){
+  .engine .agents{grid-template-columns:repeat(3,1fr);row-gap:14px;padding-top:4px}
+  .engine .stem,.engine .agents::before,.engine .agents li::before{display:none}
+}
+
+/* ---------- nortal page: job card, tables, fit scores ---------- */
+h3{font-size:19px;font-weight:650;color:#f0f6fb;margin:36px 0 8px;line-height:1.35}
+.job{
+  margin:26px 0;padding:22px 24px;
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+}
+.job h3{margin:0;font-size:21px}
+.job .org{margin:2px 0 14px;color:var(--muted)}
+.job ul{margin:0;padding:0;list-style:none}
+.job li{display:flex;align-items:center;gap:12px;margin:6px 0}
+.job li svg{flex:none;width:20px;height:20px;color:var(--teal)}
+.job .cta{
+  display:block;text-align:center;margin:18px 0 0;padding-top:12px;padding-bottom:12px;
+}
+.job hr{border:0;border-top:1px solid var(--border);margin:18px 0 0}
+
+.grid-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+.grid-table th,.grid-table td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--border)}
+.grid-table th{color:#f0f6fb;font-weight:650}
+.grid-table td:first-child{width:32%;color:var(--muted)}
+@media(max-width:520px){
+  .grid-table,.grid-table tbody,.grid-table tr,.grid-table td{display:block;width:auto}
+  .grid-table thead{display:none}
+  .grid-table tr{padding:10px 0;border-bottom:1px solid var(--border)}
+  .grid-table td{border:0;padding:0}
+  .grid-table td:first-child{width:auto;font-size:14px}
+}
+
+.fit{
+  margin:26px 0;padding:22px 24px;
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+}
+.fit .head{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding-bottom:18px;border-bottom:1px solid var(--border)}
+.fit .label,.fit .sub{margin:0;color:var(--muted);font-size:15px}
+.fit .value{margin:2px 0;font-size:36px;font-weight:650;line-height:1.2;color:#f0f6fb}
+.fit .ring{flex:none;width:100px;height:100px}
+.fit .ring text{fill:#f0f6fb;font-size:22px;font-weight:650}
+.fit .scores{margin:6px 0 0;padding:0;list-style:none}
+.fit .scores li{margin:14px 0 0}
+.fit .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.fit .bar{height:8px;border-radius:100px;background:var(--bg-soft);overflow:hidden}
+.fit .bar span{display:block;height:100%;border-radius:inherit;background:var(--green)}
+.fit .note{margin:18px 0 0;color:var(--muted);font-size:14px}
+
+.blocker{
+  margin:30px 0;padding:18px 22px;
+  border:1px solid #6b5520;border-left:4px solid var(--amber);border-radius:10px;
+  background:rgba(251,191,36,.06);
+}
+.blocker h3{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.blocker h3 svg{width:22px;height:22px;color:var(--amber);flex:none}
+.blocker p:last-child{margin-bottom:0}
